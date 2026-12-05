@@ -3,6 +3,11 @@
   "outputStyle": "Learning",
   "effortLevel": "high",
   "theme": "dark-ansi",
+  "voiceEnabled": true,
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "permissions": {
     "ask": [
       "Bash(gh pr create*)",
@@ -48,6 +53,17 @@
           {
             "type": "command",
             "command": "jq -r '.tool_input.command // \"\"' | grep -q 'gh pr merge' && bash /Users/hatanoyota/dev/apps/hatano299/scripts/fin-issue/fin-issue.sh || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f test-list.md ] && jq -n '{hookSpecificOutput:{hookEventName:\"Stop\",additionalContext:\"test-list.mdが存在します(TDDサイクル進行中)。dev-next-actionスキルでフェーズ状態を再確認し、Now/Nextを提示してください。\"}}' || echo '{}'",
             "timeout": 10
           }
         ]
