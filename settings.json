@@ -1,0 +1,57 @@
+{
+  "model": "opusplan",
+  "outputStyle": "Learning",
+  "effortLevel": "high",
+  "theme": "dark-ansi",
+  "permissions": {
+    "ask": [
+      "Bash(gh pr create*)",
+      "Bash(gh pr edit*)",
+      "Bash(gh pr merge*)",
+      "Bash(git commit*)",
+      "Bash(git push*)"
+    ]
+  },
+  "hooks": {
+    "FileChanged": [
+      {
+        "matcher": "settings.local.json",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/hatanoyota/dev/apps/hatano299/scripts/review-local-permissions.sh FileChanged",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/hatanoyota/dev/apps/hatano299/scripts/review-local-permissions.sh SessionStart",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -c 'if (.tool_input.command // \"\") | test(\"gh pr create\") then {hookSpecificOutput:{hookEventName:\"PostToolUse\",additionalContext:\"PRを作成しました。マージ前に/code-reviewと/security-reviewを実行してください。\"}} else {} end'",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.command // \"\"' | grep -q 'gh pr merge' && bash /Users/hatanoyota/dev/apps/hatano299/scripts/fin-issue/fin-issue.sh || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
