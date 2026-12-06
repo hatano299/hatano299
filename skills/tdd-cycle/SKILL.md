@@ -85,6 +85,7 @@ repo_root="$(dirname "$(dirname "$(readlink -f ~/.claude/skills/tdd-cycle)")")"
 2. [AI] ドラフトPRを作成する
 3. [AI] test-list.mdのテストケース一覧と要点をドラフトPRに転記し、test-list.mdを削除する
 4. [開発者] ドラフトPRの妥当性を合意形成する（詳細はdev-reference.mdの「PRの説明」参照）
+   - [AI] レビュー時、説明内容の必要十分性を指摘する（特に検討した案の却下理由など）
    - (任意) diffを1行ずつ説明する。ただしドキュメントに記録しない
 5. [AI] まとまった説明をドラフトPRにコメントし、ドラフトを解除する
 6. [開発者] ADR作成要否を合意形成する
