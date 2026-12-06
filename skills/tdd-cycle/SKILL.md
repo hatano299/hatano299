@@ -14,10 +14,11 @@ description: GitHub Issue解決に向けてTDDサイクルを、テストリス�
 repo_root="$(dirname "$(dirname "$(readlink -f ~/.claude/skills/tdd-cycle)")")"
 ```
 
-- `$repo_root/docs/dev-strategy.md`
-- `$repo_root/docs/dev-reference.md`
-- `$repo_root/scripts/fin-issue/count`
-   - count が `10` の場合、Issueの全工程を開発者が担当する。AIは実行をせず相談・レビューに徹する。
+| 項目 | パス | 備考 |
+|---|---|---|
+| 開発戦略 | `$repo_root/docs/dev-strategy.md` | |
+| 開発手引き | `$repo_root/docs/dev-reference.md` | |
+| Issue解決の進行度 | `$repo_root/scripts/fin-issue/count` | `10`の場合、Issueの全工程を開発者が担当する。AIは実行をせず相談・レビューに徹する |
 
 ### 対象外
 
