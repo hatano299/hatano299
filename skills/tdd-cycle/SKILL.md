@@ -82,11 +82,11 @@ repo_root="$(dirname "$(dirname "$(readlink -f ~/.claude/skills/tdd-cycle)")")"
 ### フェーズ4: PR作成
 
 1. [開発者] PR作成を指示する
-2. [AI] PRを作成する
-3. [AI] test-list.mdのテストケース一覧と要点をPRに転記し、test-list.mdを削除する
-4. [開発者] PRの妥当性を合意形成する（詳細はdev-reference.mdの「PRの説明」参照）
+2. [AI] ドラフトPRを作成する
+3. [AI] test-list.mdのテストケース一覧と要点をドラフトPRに転記し、test-list.mdを削除する
+4. [開発者] ドラフトPRの妥当性を合意形成する（詳細はdev-reference.mdの「PRの説明」参照）
    - (任意) diffを1行ずつ説明する。ただしドキュメントに記録しない
-5. [AI] まとまった説明をPRにコメントする
+5. [AI] まとまった説明をドラフトPRにコメントし、ドラフトを解除する
 6. [開発者] ADR作成要否を合意形成する
    - 必要な場合、ADRの内容を合意形成(AIから提案)し、[AI]からコミット・プッシュを提案する
 7. [開発者] PRを確認して問題ない場合、AIにマージを指示する
