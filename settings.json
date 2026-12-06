@@ -1,9 +1,7 @@
 {
   "model": "opusplan",
   "outputStyle": "Learning",
-  "effortLevel": "high",
   "theme": "dark-ansi",
-  "voiceEnabled": true,
   "voice": {
     "enabled": true,
     "mode": "hold"
@@ -24,19 +22,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/hatanoyota/dev/apps/hatano299/scripts/review-local-permissions.sh FileChanged",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash /Users/hatanoyota/dev/apps/hatano299/scripts/review-local-permissions.sh SessionStart",
-            "timeout": 10
+            "command": "bash /Users/hatanoyota/dev/apps/hatano299/scripts/review-local-permissions.sh",
+            "timeout": 10,
+            "statusMessage": "Claude Codeコマンド許可リスト（ローカル）の肥大化をチェックする"
           }
         ]
       }
@@ -47,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -c 'if (.tool_input.command // \"\") | test(\"gh pr create\") then {hookSpecificOutput:{hookEventName:\"PostToolUse\",additionalContext:\"PRを作成しました。マージ前に/code-reviewと/security-reviewを実行してください。\"}} else {} end'",
+            "command": "jq -c 'if (.tool_input.command // \"\") | test(\"gh pr create\") then {hookSpecificOutput:{hookEventName:\"PostToolUse\",additionalContext:\"PRを作成しました。/code-reviewと/security-reviewを実行してください。\"}} else {} end'",
             "timeout": 10
           },
           {
@@ -63,8 +51,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f test-list.md ] && jq -n '{hookSpecificOutput:{hookEventName:\"Stop\",additionalContext:\"test-list.mdが存在します(TDDサイクル進行中)。dev-next-actionスキルでフェーズ状態を再確認し、Now/Nextを提示してください。\"}}' || echo '{}'",
-            "timeout": 10
+            "command": "[ -f test-list.md ] && jq -n '{hookSpecificOutput:{hookEventName:\"Stop\",additionalContext:\"TDDサイクル(dev-next-actionスキル)進行中。\"}}' || echo '{}'",
+            "timeout": 10,
+            "statusMessage": "セッション中にTDDサイクルから外れないようにTDDサイクル(dev-next-actionスキル)進行中を伝える"
           }
         ]
       }
