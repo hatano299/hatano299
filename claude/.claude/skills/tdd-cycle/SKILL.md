@@ -11,7 +11,7 @@ description: GitHub Issue解決に向けてTDDサイクルを、テストリス�
 
 ```sh
 # ~/.claude/skills/tdd-cycle は hatano299 リポジトリへの symlink
-repo_root="$(dirname "$(dirname "$(readlink -f ~/.claude/skills/tdd-cycle)")")"
+repo_root="$(git -C "$(readlink -f ~/.claude/skills/tdd-cycle)" rev-parse --show-toplevel)"
 ```
 
 | 項目 | パス | 備考 |

@@ -4,7 +4,7 @@
 
 ```sh
 # ~/.claude/CLAUDE.md は hatano299 リポジトリへの symlink
-repo_root="$(dirname "$(readlink -f ~/.claude/CLAUDE.md)")"
+repo_root="$(git -C "$(dirname "$(readlink -f ~/.claude/CLAUDE.md)")" rev-parse --show-toplevel)"
 ```
 
 - `$repo_root/docs/dev-strategy.md` — 開発戦略
