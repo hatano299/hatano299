@@ -4,3 +4,7 @@ scripts/fin-issue/count
 # 端末固有の上書き設定
 .zshrc.local
 .gitconfig.local
+
+# Karabiner-Elementsが自動生成するファイル
+karabiner/.config/karabiner/automatic_backups/
+karabiner/.config/karabiner/assets/
