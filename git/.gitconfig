@@ -1,0 +1,9 @@
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+[user]
+	useConfigOnly = true
+
+[include]
+	path = ~/.gitconfig.local
