@@ -1,2 +1,6 @@
 .DS_Store
 scripts/fin-issue/count
+
+# 端末固有の上書き設定
+.zshrc.local
+.gitconfig.local
