@@ -5,7 +5,7 @@
 [user]
 	useConfigOnly = true
 [core]
-	hooksPath = ~/.git-hooks
+	hooksPath = ~/.config/git/hooks
 
 [include]
 	path = ~/.gitconfig.local
