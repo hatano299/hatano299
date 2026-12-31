@@ -4,8 +4,8 @@
 
 ```sh
 # ~/.claude/CLAUDE.md は hatano299 リポジトリへの symlink
-repo_root="$(~/.claude/resolve-repo-root.sh ~/.claude/CLAUDE.md)"
+hatano299_root="$(~/.claude/hatano299-root.sh)"
 ```
 
-- `$repo_root/docs/dev-strategy.md` — 開発戦略
-- `$repo_root/docs/dev-reference.md` — 開発手引き
+- `$hatano299_root/docs/dev-strategy.md` — 開発戦略
+- `$hatano299_root/docs/dev-reference.md` — 開発手引き
