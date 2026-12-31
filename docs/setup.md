@@ -6,18 +6,11 @@
 
 - [Homebrew](https://brew.sh/)が入っていること
 - GitHubにSSHで接続できること
-- コミットの署名に使うSSH鍵が、あらかじめあること
+- コミットの署名に使うSSH鍵を、用意していること
 
 ## 構成
 
-トップレベルのフォルダのうち、`claude`・`zsh`・`git`・`karabiner`が`stow`のパッケージ。中身は、ホームからの相対パスを再現している。
-
-| パッケージ | リンク先 |
-|---|---|
-| `claude` | `~/.claude/` |
-| `zsh` | `~/.zshrc`・`~/.zprofile` |
-| `git` | `~/.gitconfig`・`~/.config/git/` |
-| `karabiner` | `~/.config/karabiner/` |
+リポジトリ直下の、設定ファイルを入れたフォルダが、`stow`のパッケージ。中身は、ホームからの相対パスを再現している。たとえば、`zsh/.zshrc`は`~/.zshrc`にリンクされる。パッケージ名のフォルダは、リンク先のパスに含まれない。
 
 ## 手順
 
@@ -36,7 +29,7 @@ brew bundle
 
 ### 3. 端末固有の設定を作る
 
-リポジトリには含めない。`~/.gitconfig.local`が無いと、コミットできない。
+リポジトリには含めない。`~/.gitconfig.local`がないと、コミットできない。
 
 ```ini
 [user]
@@ -47,11 +40,11 @@ brew bundle
 	allowedSignersFile = <allowed_signersのパス>
 ```
 
-端末ごとのシェル設定を足したい場合は、`~/.zshrc.local`に書く。
+端末ごとのシェル設定は、`~/.zshrc.local`に書く。
 
 ### 4. リンクを貼る
 
-先に、何が起きるかを確認する。衝突が出なければ、続けて貼る。
+最初の2行は、何も変更せずに、衝突の有無を確認する。衝突がなければ、続けて残りの2行を実行する。
 
 ```sh
 stow -n -v --no-folding claude zsh git
@@ -60,15 +53,15 @@ stow --no-folding claude zsh git
 stow karabiner
 ```
 
-リンク先のホームと、無視する`.DS_Store`は、リポジトリ直下の`.stowrc`で指定している。リポジトリのフォルダで実行すること。
+リンク先のホームと無視する`.DS_Store`は、リポジトリ直下の`.stowrc`で指定している。`.stowrc`は、リポジトリ直下で実行したときだけ読まれる。
 
 `--no-folding`は、`~/.claude`のようにアプリが状態ファイルを書き込むフォルダを、フォルダごとのリンクにしないための指定。Karabinerだけは、アプリが設定ファイルを置き換えて保存するため、フォルダごとのリンクにする。
 
-同じ名前の実ファイルがあると衝突し、`stow`は何も変更せずに止まる。衝突したファイルは、`mv ~/.zshrc ~/.zshrc.bak`のように退避してから、やり直す。
+同じ名前の実ファイルがあると、`stow`は何も変更せずに止まる。そのファイルを、`mv ~/.zshrc ~/.zshrc.bak`のように退避してから、やり直す。
 
-### 5. oh-my-zshと、`.zshrc`が使うテーマ・プラグインを入れる
+### 5. oh-my-zshとテーマ・プラグインを入れる
 
-`.zshrc`が読み込むため、無いとターミナルの起動時にエラーになる。この手順を終えるまでは、新しいターミナルを開くとエラーが出る。`git`と`web-search`は、oh-my-zshに同梱されている。
+`.zshrc`が読み込むため、ないとターミナルの起動時にエラーになる。`git`と`web-search`は、oh-my-zshに同梱されている。
 
 ```sh
 git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
@@ -77,18 +70,14 @@ git clone https://github.com/zsh-users/zsh-autosuggestions.git ~/.oh-my-zsh/cust
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
 ```
 
-oh-my-zshの公式インストーラーは使わない。既存の`.zshrc`を退避して、別のものに置き換えてしまうため。
+oh-my-zshの公式インストーラーは使わない。既存の`.zshrc`を退避し、置き換えるため。
 
-## 確認
+`~/.p10k.zsh`は、まだこのリポジトリで管理していない。ない端末では、ターミナルの初回の起動時に、powerlevel10kの設定ウィザードが始まる。
 
-- 新しいターミナルを開き、エラーが出ないこと
-- `git config user.email`が、設定した値になること
-- `ls -l ~/.claude/CLAUDE.md`が、リポジトリ内のファイルへのリンクになっていること
+## ファイルを追加したとき
 
-`~/.p10k.zsh`は、まだこのリポジトリで管理していない。無い端末では、初回の起動時に、powerlevel10kの設定ウィザードが始まる。
+パッケージにファイルを追加しても、リンクは自動では増えない。貼り直す。`karabiner`だけは、`--no-folding`を付けない。
 
-## よく使う操作
-
-- リポジトリにファイルを足したあと：`stow -R --no-folding <パッケージ名>`。`karabiner`だけは`--no-folding`を付けない
-- リンクを外す：`stow -D <パッケージ名>`
-- 何が起きるかを先に見る：`-n -v`を付ける
+```sh
+stow -R --no-folding <パッケージ名>
+```
