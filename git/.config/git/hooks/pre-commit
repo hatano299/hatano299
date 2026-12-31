@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+
+if [ -z "$(git config user.email 2>/dev/null || true)" ]; then
+	echo "エラー: user.emailが未設定です。~/.gitconfig.localを作成し、user.name/email/signingkeyを設定してください。" >&2
+	exit 1
+fi
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+	echo "エラー: gitleaksが見つかりません。'brew bundle'でインストールしてください。" >&2
+	exit 1
+fi
+
+gitleaks protect --staged -v

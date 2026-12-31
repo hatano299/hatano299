@@ -4,6 +4,8 @@
 	gpgsign = true
 [user]
 	useConfigOnly = true
+[core]
+	hooksPath = ~/.config/git/hooks
 
 [include]
 	path = ~/.gitconfig.local
