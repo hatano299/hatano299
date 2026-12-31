@@ -10,6 +10,7 @@ brew "node@20"
 brew "openjdk@21"
 brew "postgresql@14"
 brew "python@3.11"
+brew "stow"
 brew "vips"
 
 cask "betterdisplay"
